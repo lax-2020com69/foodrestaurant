@@ -1,0 +1,112 @@
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* General body and font */
+.App {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff6347, #ff7f50);
+  /* Gradient background */
+  background-size: cover;
+  background-attachment: fixed;
+  /* Ensure background stays fixed */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease;
+}
+
+/* Main container for content spacing */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  /* consistent spacing between sections */
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  /* Slight white background for readability */
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings globally */
+h2 {
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  /* Center align for a clean look */
+  font-size: 2.5rem;
+  /* Larger heading font */
+}
+
+/* Paragraphs globally */
+p {
+  color: #555;
+  line-height: 1.6;
+  text-align: center;
+  font-size: 1rem;
+  /* Adjust font size for readability */
+}
+
+/* Buttons globally */
+button {
+  font-family: 'Arial', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #ff6347;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Hover effect for buttons */
+button:hover {
+  background-color: #ff7f50;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  main {
+    gap: 60px;
+    padding: 30px 20px;
+    /* Adjust padding for better spacing */
+  }
+
+  h2 {
+    font-size: 2rem;
+    /* Adjust heading size for smaller screens */
+  }
+
+  p {
+    font-size: 0.9rem;
+    /* Adjust paragraph size for readability */
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    gap: 40px;
+    padding: 20px 15px;
+    /* Adjust padding for small screens */
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+
+  button {
+    padding: 10px 20px;
+    /* Adjust button size for smaller screens */
+  }
+}

@@ -1,0 +1,214 @@
+/* Header styles */
+.header {
+    background-color: #ff6347;
+    color: white;
+    padding: 20px 40px;
+    text-align: center;
+    position: fixed;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    /* Ensure padding doesn't cause overflow */
+}
+
+/* Ensure content is not hidden under fixed header */
+body {
+    padding-top: 100px;
+    /* Adjust this value based on header height */
+    margin: 0;
+    /* Prevent body from having unwanted margins */
+}
+
+/* Logo */
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    flex-grow: 1;
+    /* Allow logo to take available space */
+    text-align: left;
+    /* Align logo to the left */
+    padding-left: 10px;
+    /* Ensure padding on left side */
+}
+
+/* Hover effect for the logo */
+.logo:hover {
+    transform: scale(1.1);
+}
+
+/* Navigation menu */
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 0;
+    margin: 10px 0 0;
+    flex-grow: 2;
+    /* Allow navigation to grow */
+    width: 100%;
+    /* Ensure full width for better responsiveness */
+}
+
+/* Links inside nav */
+.nav-list li {
+    position: relative;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: white;
+    padding-bottom: 2px;
+    transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+.nav-list li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: white;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
+}
+
+.nav-list li a:hover {
+    color: #ffe6d9;
+}
+
+/* Hamburger menu (Mobile) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    position: absolute;
+    right: 20px;
+    /* Align the hamburger to the right */
+    top: 20px;
+    /* Align it with the top */
+}
+
+/* Hamburger bars */
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+/* Hamburger bar rotations for close (X) icon */
+.hamburger .bar.rotate1 {
+    transform: rotate(45deg) translateY(8px);
+}
+
+.hamburger .bar.rotate2 {
+    transform: rotate(-45deg) translateY(-8px);
+}
+
+/* Hide the middle bar when menu is open */
+.hamburger .bar.opacity0 {
+    opacity: 0;
+}
+
+/* Mobile view - Hamburger visibility */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+        width: 100%;
+        display: none;
+        /* Hide navigation by default */
+        text-align: left;
+    }
+
+    .nav-list.active {
+        display: flex;
+        /* Show navigation when active */
+        width: 100%;
+        transform: translateY(0);
+        /* Smoothly appear from the top */
+        opacity: 1;
+    }
+
+    .nav-list li {
+        width: 100%;
+        text-align: left;
+    }
+
+    .nav-list li a {
+        width: 100%;
+    }
+
+    .hamburger {
+        display: flex;
+        /* Show hamburger icon */
+    }
+}
+
+/* Smooth transition for mobile menu */
+.nav-list {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-list.active {
+    opacity: 1;
+    transform: translateY(0);
+    /* Use translation instead of max-height */
+}
+
+/* Responsive design for the logo and nav items on mobile */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+        /* Reduce font size for smaller screens */
+    }
+
+    .nav-list {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .nav-list li a {
+        font-size: 1rem;
+        /* Adjust font size for readability */
+    }
+
+    /* Adjust hamburger menu position for smaller screens */
+    .hamburger {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* Prevent horizontal overflow */
+html,
+body {
+    overflow-x: hidden;
+    /* Prevent horizontal scrolling */
+}

@@ -1,0 +1,171 @@
+/* Hero section */
+.hero {
+    background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    text-align: center;
+    padding: 120px 20px;
+    min-height: 100vh;
+    /* Full viewport height */
+    overflow: hidden;
+}
+
+/* Dark overlay with subtle moving gradient animation */
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    /* Darker overlay for better readability */
+    padding: 60px 25px;
+    border-radius: 15px;
+    display: inline-block;
+    animation: fadeSlide 1s forwards;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Moving gradient overlay animation */
+.hero-overlay::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(255, 99, 71, 0.3), rgba(255, 140, 0, 0.2), rgba(255, 69, 0, 0.3));
+    animation: moveOverlay 10s linear infinite;
+    z-index: 0;
+    border-radius: 15px;
+}
+
+/* Headline and Paragraph text explicitly white */
+.hero-overlay h2,
+.hero-overlay p {
+    color: white;
+    /* Ensure text is white */
+    position: relative;
+    z-index: 2;
+    /* Above overlay animation */
+    text-shadow: 2px 2px 6px #000;
+    /* Text shadow for readability */
+}
+
+/* Headline */
+.hero-overlay h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlide 1s forwards;
+    animation-delay: 0.2s;
+    /* Add glowing effect */
+    animation: fadeSlide 1s forwards, glowPulse 1.5s infinite alternate;
+}
+
+/* Paragraph */
+.hero-overlay p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlide 1s forwards;
+    animation-delay: 0.6s;
+}
+
+/* Button */
+.hero-btn {
+    background-color: #ff6347;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlide 1s forwards;
+    animation-delay: 1s;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    background-color: #e5533d;
+}
+
+/* Fade + slide animation */
+@keyframes fadeSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Darker glowing text shadow effect */
+@keyframes glowPulse {
+    0% {
+        text-shadow: 0 0 10px #8B0000, 0 0 20px #8B0000, 0 0 30px #8B0000;
+    }
+
+    50% {
+        text-shadow: 0 0 20px #8B0000, 0 0 30px #8B0000, 0 0 40px #8B0000;
+    }
+
+    100% {
+        text-shadow: 0 0 10px #8B0000, 0 0 20px #8B0000, 0 0 30px #8B0000;
+    }
+}
+
+/* Moving gradient animation */
+@keyframes moveOverlay {
+    0% {
+        transform: rotate(0deg) translate(0, 0);
+    }
+
+    50% {
+        transform: rotate(180deg) translate(10%, 10%);
+    }
+
+    100% {
+        transform: rotate(360deg) translate(0, 0);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .hero-overlay h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-overlay p {
+        font-size: 1.2rem;
+    }
+
+    .hero-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-overlay h2 {
+        font-size: 1.8rem;
+    }
+
+    .hero-overlay p {
+        font-size: 1rem;
+    }
+
+    .hero-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Remove underline for the anchor tag */
+.hero-btn-link {
+    text-decoration: none;
+}

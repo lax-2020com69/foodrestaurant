@@ -1,0 +1,128 @@
+/* Footer Styling */
+.footer {
+    background: linear-gradient(135deg, #222, #444);
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    font-size: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlide 1s forwards;
+    border-top: 2px solid #ff6347;
+    box-shadow: 0px -5px 15px rgba(0, 0, 0, 0.1);
+    /* Optional: Adds a subtle shadow to separate footer */
+}
+
+/* Footer Text */
+.footer p {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* Links inside footer */
+.footer a {
+    color: #ff6347;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer a:hover {
+    color: #ffa07a;
+    transform: scale(1.05);
+    text-shadow: 0 2px 5px rgba(255, 99, 71, 0.5);
+}
+
+/* Additional Class for Footer Links */
+.footer .footer-link {
+    font-weight: 600;
+    color: #ff6347;
+}
+
+/* Animation for Fade + Slide */
+@keyframes fadeSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 1024px) {
+    .footer {
+        font-size: 1rem;
+        padding: 30px 15px;
+    }
+
+    .footer p {
+        font-size: 1.1rem;
+    }
+
+    .footer a {
+        font-size: 1rem;
+        margin: 0 10px;
+    }
+}
+
+/* Small Screens (Tablet & Below) */
+@media (max-width: 768px) {
+    .footer {
+        padding: 25px 10px;
+    }
+
+    .footer p {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .footer a {
+        font-size: 0.9rem;
+        margin: 0 6px;
+    }
+
+    .footer a:hover {
+        font-size: 1rem;
+    }
+}
+
+/* Mobile Devices (Portrait) */
+@media (max-width: 480px) {
+    .footer {
+        font-size: 0.9rem;
+        padding: 20px 10px;
+    }
+
+    .footer p {
+        font-size: 0.9rem;
+    }
+
+    .footer a {
+        font-size: 0.85rem;
+        margin: 0 5px;
+    }
+
+    .footer a:hover {
+        font-size: 0.95rem;
+    }
+}
+
+/* Optional: Add a subtle pattern or texture behind the footer */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://www.transparenttextures.com/patterns/white-diamond.png');
+    opacity: 0.05;
+    z-index: -1;
+}
